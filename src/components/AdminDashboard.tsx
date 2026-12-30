@@ -66,13 +66,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
 
   if (!isOpen) return null;
 
-  const handlePinSubmit = (e: React.FormEvent) => {
+  const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === settings.adminPin) {
+    setPinError('');
+    try {
+      const response = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pinInput }),
+      });
+      if (!response.ok) throw new Error('Incorrect PIN');
       setUnlocked(true);
-      setPinError('');
-    } else {
-      setPinError('Incorrect PIN. Demo PIN is 2026.');
+      setPinInput('');
+    } catch {
+      setPinError('Incorrect PIN or admin login service unavailable.');
     }
   };
 
@@ -148,8 +155,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
               <h3 className="font-serif-display text-2xl text-[#F5EFE6]">Owner Access</h3>
               <p className="text-xs text-[#B6AA99] mt-1">
                 Enter your 4-digit Admin PIN to manage orders, menu &amp; payment settings.
-                <br />
-                <span className="text-[#D9822B]">Demo PIN: {settings.adminPin}</span>
+
               </p>
             </div>
             <input
@@ -157,7 +163,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
               maxLength={8}
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
-              placeholder="Enter PIN (2026)"
+              placeholder="Enter admin PIN"
               className="w-full text-center tracking-[0.4em] px-4 py-3 rounded-xl bg-[#1A1714] border border-[#F5EFE6]/15 text-lg text-[#F5EFE6] focus:outline-none focus:border-[#D9822B]"
             />
             {pinError && <p className="text-xs text-rose-400">{pinError}</p>}
@@ -535,15 +541,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs text-[#B6AA99] mb-1.5">Admin PIN</label>
-                  <input
-                    type="text"
-                    value={settings.adminPin}
-                    onChange={(e) => updateSettings({ adminPin: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#110F0D] border border-[#F5EFE6]/12 text-xs text-[#F5EFE6]"
-                  />
-                </div>
               </div>
             )}
           </div>
