@@ -15,8 +15,7 @@ const DEFAULT_SETTINGS: CafeSettings = {
   upiId: 'princepavilion@okicici',
   merchantName: 'Prince Pavilion Cafe',
   razorpayKeyId: 'rzp_live_princepavilion',
-  totalTables: 12,
-  adminPin: '2026',
+  totalTables: 10,
 };
 
 const SEED_ORDERS: Order[] = [
