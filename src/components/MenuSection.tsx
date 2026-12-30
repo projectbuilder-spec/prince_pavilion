@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Plus, Minus, Sparkles, Leaf, Flame } from 'lucide-react';
-import { CATEGORIES } from '../data/menuData';
+import { CATEGORIES, INITIAL_MENU } from '../data/menuData';
 import { useCafeStore } from '../store/useCafeStore';
 import { MenuCategory } from '../types';
 
@@ -10,8 +10,16 @@ export const MenuSection: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [vegOnly, setVegOnly] = useState(false);
 
+  // Keep newly added default categories visible even when a browser has an older saved menu.
+  const visibleMenu = useMemo(() => {
+    const savedById = new Map(menu.map((item) => [item.id, item]));
+    const defaults = INITIAL_MENU.map((item) => ({ ...item, ...savedById.get(item.id) }));
+    const customItems = menu.filter((item) => !INITIAL_MENU.some((base) => base.id === item.id));
+    return [...defaults, ...customItems];
+  }, [menu]);
+
   const filteredItems = useMemo(() => {
-    return menu.filter((item) => {
+    return visibleMenu.filter((item) => {
       if (activeCategory !== 'All' && item.category !== activeCategory) return false;
       if (vegOnly && !item.isVeg) return false;
       if (searchQuery.trim()) {
@@ -24,7 +32,7 @@ export const MenuSection: React.FC = () => {
       }
       return true;
     });
-  }, [menu, activeCategory, vegOnly, searchQuery]);
+  }, [visibleMenu, activeCategory, vegOnly, searchQuery]);
 
   const getItemQty = (id: string) => cart.find((c) => c.item.id === id)?.quantity || 0;
 
@@ -92,12 +100,12 @@ export const MenuSection: React.FC = () => {
             </span>
             <div>
               <p className="text-sm font-semibold text-[#F5EFE6]">All Items</p>
-              <p className="text-[11px] text-[#B6AA99]">{menu.length} dishes</p>
+              <p className="text-[11px] text-[#B6AA99]">{visibleMenu.length} dishes</p>
             </div>
           </button>
 
           {CATEGORIES.map((cat) => {
-            const count = menu.filter((m) => m.category === cat.id).length;
+            const count = visibleMenu.filter((m) => m.category === cat.id).length;
             const isSelected = activeCategory === cat.id;
             return (
               <button
