@@ -93,8 +93,26 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
+function readMenuStorage(): MenuItem[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.MENU);
+    if (!raw) return INITIAL_MENU;
+    const saved = JSON.parse(raw) as MenuItem[];
+    if (!Array.isArray(saved)) return INITIAL_MENU;
+    const savedById = new Map(saved.filter((item) => item && typeof item.id === 'string').map((item) => [item.id, item]));
+    const refreshedDefaults = INITIAL_MENU.map((item) => {
+      const previous = savedById.get(item.id);
+      return previous ? { ...previous, ...item } : item;
+    });
+    const customItems = saved.filter((item) => item && typeof item.id === 'string' && !INITIAL_MENU.some((base) => base.id === item.id));
+    return [...refreshedDefaults, ...customItems];
+  } catch {
+    return INITIAL_MENU;
+  }
+}
+
 export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [menu, setMenu] = useState<MenuItem[]>(() => readStorage(STORAGE_KEYS.MENU, INITIAL_MENU));
+  const [menu, setMenu] = useState<MenuItem[]>(readMenuStorage);
   const [cart, setCart] = useState<CartItem[]>(() => readStorage(STORAGE_KEYS.CART, []));
   const [orders, setOrders] = useState<Order[]>(() => readStorage(STORAGE_KEYS.ORDERS, SEED_ORDERS));
   const [settings, setSettings] = useState<CafeSettings>(() =>
