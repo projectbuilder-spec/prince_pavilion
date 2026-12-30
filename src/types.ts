@@ -5,7 +5,13 @@ export type MenuCategory =
   | 'Maggi'
   | 'Chicken Starters'
   | 'Veg Starters'
-  | 'Sandwich';
+  | 'Sandwich'
+  | 'Milkshakes'
+  | 'Ice Cream Scoop'
+  | 'Mocktails'
+  | 'Soda'
+  | 'Hot Beverages'
+  | 'Party Hall';
 
 export interface MenuItem {
   id: string;
