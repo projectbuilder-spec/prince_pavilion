@@ -25,6 +25,7 @@ export const PartyHallSection: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-2xl border border-[#F5EFE6]/10 bg-[#1A1714] p-5"><div><p className="font-semibold text-[#F5EFE6]">Silver</p><p className="mt-1 text-xs text-[#B6AA99]">Party hall package</p></div><p className="text-2xl font-bold text-[#D4AF37]">₹700</p></div>
             <div className="flex items-center justify-between rounded-2xl border border-[#F5EFE6]/10 bg-[#1A1714] p-5"><div><p className="font-semibold text-[#F5EFE6]">Golden</p><p className="mt-1 text-xs text-[#B6AA99]">Party hall package</p></div><p className="text-2xl font-bold text-[#D4AF37]">₹1,600</p></div>
+            <div className="flex items-center justify-between rounded-2xl border border-[#F5EFE6]/10 bg-[#1A1714] p-5"><div><p className="font-semibold text-[#F5EFE6]">Platinum</p><p className="mt-1 text-xs text-[#B6AA99]">Price on request</p></div><p className="text-lg font-bold text-[#D4AF37]">Enquire</p></div>
           </div>
           <p className="mt-6 flex items-center gap-2 text-xs text-[#B6AA99]"><CalendarDays className="h-4 w-4 text-[#D9822B]"/> Booking is subject to date and availability confirmation.</p>
         </div>
