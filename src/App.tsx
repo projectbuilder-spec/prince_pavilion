@@ -6,6 +6,7 @@ import { Hero } from './components/Hero';
 import { OurStory } from './components/OurStory';
 import { MenuSection } from './components/MenuSection';
 import { InsideCafe } from './components/InsideCafe';
+import { PartyHallSection } from './components/PartyHallSection';
 import { ContactFooter } from './components/ContactFooter';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -37,6 +38,7 @@ const CafeAppContent: React.FC = () => {
         <OurStory />
         <MenuSection />
         <InsideCafe />
+        <PartyHallSection />
       </main>
 
       <ContactFooter onOpenAdmin={() => setAdminOpen(true)} />
