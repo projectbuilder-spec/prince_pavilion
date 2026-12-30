@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight, MapPin, Star, UtensilsCrossed, ShoppingBag } from 'lucide-react';
+import { ArrowDownRight, MapPin, Star, UtensilsCrossed, ShoppingBag, Building2 } from 'lucide-react';
 import { CAFE_INFO } from '../data/menuData';
 
 interface HeroProps {
@@ -44,6 +44,15 @@ export const Hero: React.FC<HeroProps> = ({ onOrderNow }) => {
           <span className="text-xs text-[#D9822B] font-medium hidden sm:inline">
             Dine-In &amp; Takeaway Only
           </span>
+        </div>
+
+        {/* First-floor location highlight */}
+        <div className="mx-auto mb-6 inline-flex items-center gap-3 rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-r from-[#D4AF37]/25 via-[#1A1714]/95 to-[#D9822B]/20 px-6 py-3 shadow-[0_0_30px_rgba(212,175,55,0.22)] animate-fade-in-up">
+          <Building2 className="h-6 w-6 text-[#F4D46A]" />
+          <div className="text-left">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#F4D46A]">Find Us Easily</p>
+            <p className="text-lg sm:text-xl font-extrabold tracking-wide text-[#FFF4CF]">WE ARE ON THE FIRST FLOOR</p>
+          </div>
         </div>
 
         {/* Brand Eyebrow */}
