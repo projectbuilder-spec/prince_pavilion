@@ -20,16 +20,17 @@ import { buildUpiIntentUrl, buildWhatsAppOrderUrl } from '../utils/whatsapp';
 interface CheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  qrTableNumber?: string;
 }
 
-export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
+export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, qrTableNumber }) => {
   const { cart, cartSubtotal, settings, placeOrder } = useCafeStore();
 
   const [step, setStep] = useState<'details' | 'payment' | 'success'>('details');
   const [orderMode, setOrderMode] = useState<OrderMode>('dine-in');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
-  const [tableNumber, setTableNumber] = useState('Table 1');
+  const [tableNumber, setTableNumber] = useState(qrTableNumber || 'Table 1');
   const [guestCount, setGuestCount] = useState(2);
   const [pickupTime, setPickupTime] = useState('In 15 mins');
   const [notes, setNotes] = useState('');
@@ -198,7 +199,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                 <div>
                   <label className="block text-xs text-[#B6AA99] mb-1.5">Select Table</label>
                   <select
-                    value={tableNumber}
+                    value={qrTableNumber || tableNumber}
+                    disabled={Boolean(qrTableNumber)}
                     onChange={(e) => setTableNumber(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-xl bg-[#1A1714] border border-[#F5EFE6]/12 text-sm text-[#F5EFE6] focus:outline-none focus:border-[#D9822B]"
                   >
