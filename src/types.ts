@@ -66,5 +66,4 @@ export interface CafeSettings {
   merchantName: string;
   razorpayKeyId: string;
   totalTables: number;
-  adminPin: string;
 }
