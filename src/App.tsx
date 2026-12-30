@@ -17,6 +17,8 @@ const CafeAppContent: React.FC = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const tableParam = Number(new URLSearchParams(window.location.search).get('table'));
+  const qrTableNumber = Number.isInteger(tableParam) && tableParam >= 1 && tableParam <= 10 ? `Table ${tableParam}` : undefined;
 
   const handleOpenCheckoutFromCart = () => {
     setCartOpen(false);
@@ -75,6 +77,7 @@ const CafeAppContent: React.FC = () => {
       <CheckoutModal
         isOpen={checkoutOpen}
         onClose={() => setCheckoutOpen(false)}
+        qrTableNumber={qrTableNumber}
       />
 
       <AdminDashboard
